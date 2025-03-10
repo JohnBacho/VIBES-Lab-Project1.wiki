@@ -1,4 +1,4 @@
-# Welcome to the VR-LAB wiki!
+# [Welcome to the VR-LAB wiki!](#overview)
 
 This research project is a joint collaboration between the Psychology, Neuroscience, and Computer Science departments at Baldwin Wallace University. The aim is to explore fear conditioning and fear extinction using realistic 3D environments developed in Unity.
 
