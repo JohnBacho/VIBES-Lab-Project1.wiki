@@ -104,7 +104,7 @@ By following these steps, you can easily set up trigger events, audio, and actio
 
 ---
 
-### [ExperimentScript.cs](###experimentscriptcs)
+### [ExperimentScript.cs](#experimentscriptcs)
   - **Description:** Orchestrates the sequence of events during the fear conditioning experiment.
   - **Functionality:** Controls the flow of the experiment, tracking responses, and managing experiment phases.
   - **Link:** [ExperimentScript.cs](https://github.com/simpleOmnia/sXR?tab=readme-ov-file#variable-management)
