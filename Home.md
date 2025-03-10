@@ -14,7 +14,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 
 ## **All custom Unity scripts for the VR Lab project are located in the `Asset/scripts` folder.**
 
-### [VRCameraPathMover.cs](#vrcamerapathmovercs)
+### VRCameraPathMover.cs
   - **Description:** Controls the movement of the `sXR_prefab` along predefined paths in the VR environment.
   - **Functionality:** Moves the VR camera smoothly along a specified path, simulating guided movement for the user without the need for the user to control movement.
 
@@ -52,7 +52,7 @@ By following these steps, you can easily create smooth, guided camera paths for 
 
 ---
 
-### [Trigger.cs](#triggercs)
+### Trigger.cs
   - **Description:** Manages triggers in the environment that interact with the user, such as activating fear stimuli.
   - **Functionality:** Detects collisions and triggers specific actions (e.g., sound, visual effects) when the user enters the trigger zone.
 
@@ -104,7 +104,7 @@ By following these steps, you can easily set up trigger events, audio, and actio
 
 ---
 
-### [ExperimentScript.cs](#experimentscriptcs)
+### ExperimentScript.cs
   - **Description:** Orchestrates the sequence of events during the fear conditioning experiment.
   - **Functionality:** Controls the flow of the experiment, tracking responses, and managing experiment phases.
   - **Link:** [ExperimentScript.cs](https://github.com/simpleOmnia/sXR?tab=readme-ov-file#variable-management)
