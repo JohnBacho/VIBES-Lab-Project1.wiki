@@ -2,7 +2,7 @@
 
 - [Overview](#overview)
 - [Scripts](#scripts)
-  - [VRCameraPathMover.cs](#VRCameraPathMover)
+  - [VRCameraPathMover.cs](home#vrcamerapathmovercs)
   - [trigger.cs](#trigger)
   - [ExperimentScript.cs](#ExperimentScript)
 - [Assets](#assets)
