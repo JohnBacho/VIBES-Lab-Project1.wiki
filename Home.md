@@ -1,12 +1,20 @@
 # Welcome to the VR-LAB wiki!
+
 This research project is a joint collaboration between the Psychology, Neuroscience, and Computer Science departments at Baldwin Wallace University. The aim is to explore fear conditioning and fear extinction using realistic 3D environments developed in Unity.
 
+## Table of Contents
+- [Scripts](#1-scripts)
+  - [VRCameraPathMover.cs](#vrcamerapathmovercs)
+  - [Trigger.cs](#triggercs)
+  - [ExperimentScript.cs](#experimentscriptcs)
+
+---
 
 # 1. Scripts
 
 ## **All custom Unity scripts for the VR Lab project are located in the `Asset/scripts` folder.**
 
-### - **VRCameraPathMover.cs**
+### - [VRCameraPathMover.cs](#vrcamerapathmovercs)
   - **Description:** Controls the movement of the `sXR_prefab` along predefined paths in the VR environment.
   - **Functionality:** Moves the VR camera smoothly along a specified path, simulating guided movement for the user without the need for the user to control movement.
 
@@ -40,16 +48,17 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 
 By following these steps, you can easily create smooth, guided camera paths for the `sXR_prefab` to follow in your Unity VR environment.
 
-
-    **Congratulations, you've now created waypoints!**
+**[Back to Table of Contents](#table-of-contents)**
 
 ---
 
-### - **Trigger.cs**
+### - [Trigger.cs](#triggercs)
   - **Description:** Manages triggers in the environment that interact with the user, such as activating fear stimuli.
   - **Functionality:** Detects collisions and triggers specific actions (e.g., sound, visual effects) when the user enters the trigger zone.
+
 ### How It Works
-### 1. Setting Up the Trigger Object
+
+#### 1. Setting Up the Trigger Object
 
 1. **Create a New Empty 3D Object**  
    In your game world, create a new empty 3D object and position it where you want the player to interact with it. Adjust the size to ensure the player will pass through it.
@@ -62,14 +71,14 @@ By following these steps, you can easily create smooth, guided camera paths for 
 3. **Attach the `trigger.cs` Script**  
    Drag the `trigger.cs` script onto the empty 3D object you created. This script will handle the logic for triggering events when the player enters or exits the area.
 
-### 2. Configuring Trigger Events
+#### 2. Configuring Trigger Events
 
 4. **Set Up Initial Trigger Events**  
    In the **Trigger** component, click the **plus icon** under **Initial Trigger Events**. Drag the action you want to trigger into the field and select the specific action you want to perform. This event will trigger when the player enters the 3D object.
 
    - **On Trigger Exit:** The same process applies to **On Trigger Exit**, but this will trigger when the player exits the 3D object.
 
-### 3. Adding Audio and Synchronizing Events
+#### 3. Adding Audio and Synchronizing Events
 
 5. **Add Audio to the Trigger**  
    Optionally, create another empty 3D object in your scene and drag an **Audio Clip** onto it. In the **Trigger** component, under **Audio Settings**, drag the new 3D object into the **Audio Source** field. This will auto-fill the trigger sound.
@@ -82,7 +91,7 @@ By following these steps, you can easily create smooth, guided camera paths for 
 7. **Syncing Actions with Delays**  
    If needed, you can set a delay between actions to synchronize them (e.g., syncing an animation with the sound).
 
-### 4. Object Destruction
+#### 4. Object Destruction
 
 8. **Destroy an Object After a Delay**  
    If you want to destroy an object after a certain amount of time, drag the object you want to destroy into the **Object to Destroy** field. Then set the **Destroy After Time** field (in seconds) to determine when the object should be destroyed.
@@ -91,13 +100,15 @@ By following these steps, you can easily create smooth, guided camera paths for 
 
 By following these steps, you can easily set up trigger events, audio, and actions in Unity, adding interactive and immersive elements to your VR environment.
 
+**[Back to Table of Contents](#table-of-contents)**
 
+---
 
-    **Congratulations, you've now created a trigger!**
-
-- **ExperimentScript.cs**
+### - [ExperimentScript.cs](#experimentscriptcs)
   - **Description:** Orchestrates the sequence of events during the fear conditioning experiment.
   - **Functionality:** Controls the flow of the experiment, tracking responses, and managing experiment phases.
   - **Link:** [ExperimentScript.cs](https://github.com/simpleOmnia/sXR?tab=readme-ov-file#variable-management)
 
 ---
+
+**[Back to Table of Contents](#table-of-contents)**
