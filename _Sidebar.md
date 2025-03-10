@@ -1,7 +1,7 @@
 ## Sidebar
 
 - [Overview](home#overview)
-- [Scripts](home#scripts)
+- [Scripts](home#1-scripts)
   - [VRCameraPathMover.cs](home#vrcamerapathmovercs)
   - [trigger.cs](home#triggercs)
   - [ExperimentScript.cs](home#experimentscriptcs)
