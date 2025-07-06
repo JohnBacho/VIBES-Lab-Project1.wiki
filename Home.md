@@ -18,6 +18,8 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 10. [Input Dropdown](#Input-Dropdown)
 11. [Parse Input UI](#Parse-Input-UI)
 12. [Display Text](#Display-Text)
+13. [Hide All Text](#Hide-All-Text)
+14. [Display Image](#Display-Image)
 
 ## **Play Sound**
 
@@ -197,4 +199,15 @@ Example:
 sxr.DisplayText("Hello World", Bottom);
 sxr.HideAllText();
 // Hides "Hello World"
+```
+## **Display Image**
+
+To display a JPEG image using the `DisplayImage` method, you can use the following syntax:
+
+* `DisplayImage(string imageName, UI_Position position, bool overridePrevious)`: This method displays an image at the specified location in the VR headset. Images should be placed in **GUI_Images** folder. Do not include the file exenstion when entering imageName (eg use `"Image"` not `"Image.jpeg"`).
+
+Example:
+```csharp
+//All UI positions FullScreen1, FullScreen2, FullScreen3, FullScreen4, FullScreen5, PartialScreenMiddle1, PartialScreenMiddle2, PartialScreenMiddle3, PartialScreenMiddle4, PartialScreenBottomLeft, PartialScreenBottom, PartialScreenBottomRight, PartialScreenTopLeft, PartialScreenTop, PartialScreenTopRight, PartialScreenLeft, PartialScreenRight, VRcamera
+sxr.DisplayImage("Image2", sxr_internal.UI_Position.FullScreen1);
 ```
