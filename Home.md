@@ -4,7 +4,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 
 # **Table of Contents**
 ### SXR Functions
-1. [Play Sound](*play-sound)
+1. [Play Sound](#play-sound)
 2. [Apply Shaders](#apply-shaders)
 3. [Modify Object Physics](#modify-object-physics)
 4. [Check Collision](#check-collision)
@@ -16,9 +16,8 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 10. [Get Full Gaze Info](#get-full-gaze-info)
 11. [Get Gaze Screen Pos](#get-gaze-screen-pos)
 12. [Set If Null](#set-if-null)
-# 
 
-**Play Sound**
+## **Play Sound**
 
 To play a sound using the `PlaySound` method, you can use one of the following syntaxes:
 
@@ -38,7 +37,7 @@ sxr.PlaySound("mySound");
 SoundFile soundFile = Resources.Load<SoundFile>("soundName");
 sxr.PlaySound(soundFile);
 ```
-**Apply Shaders**
+## **Apply Shaders**
 
 To apply shaders using the `ApplyShaders` method, you can use one of the following syntaxes:
 
@@ -55,7 +54,7 @@ sxr.ApplyShaders(shaderNames);
 List<int> shaderIndexes = new List<int> { 0, 1, 2 };
 sxr.ApplyShaders(shaderIndexes);
 ```
-**Modify Object Physics**
+## **Modify Object Physics**
 
 To modify the physics of an object using the `ModifyObjectsPhysics` method, you can use the following syntax:
 
@@ -67,7 +66,7 @@ Example:
 GameObject cube = GameObject.Find("Cube");
 sxr.ModifyObjectsPhysics(cube, 0.5f, 0.1f, 0.2f);
 ```
-**Check Collision**
+## **Check Collision**
 
 To check if two objects are colliding using the `CheckCollision` method, you can use one of the following syntaxes:
 
@@ -81,7 +80,7 @@ GameObject cube = GameObject.Find("Cube");
 GameObject sphere = GameObject.Find("Sphere");
 bool isColliding = sxr.CheckCollision(cube, sphere);
 ```
-**Distance Between Objects**
+## **Distance Between Objects**
 
 To get the distance between two objects using the `DistanceBetween` method, you can use the following syntax:
 
@@ -94,7 +93,7 @@ GameObject cube = GameObject.Find("Cube");
 GameObject sphere = GameObject.Find("Sphere");
 float distance = sxr.DistanceBetween(cube, sphere);
 ```
-**Set Shader Variables**
+## **Set Shader Variables**
 
 To set shader variables using the `SetShaderVariables` method, you can use one of the following syntaxes:
 
@@ -109,7 +108,7 @@ sxr.SetShaderVariables("shader1", "variableName", 0.5f);
 // Set a shader variable by ID for a specific shader
 sxr.SetShaderVariables("shader2", 0, true);
 ```
-**Launch Eye Calibration**
+## **Launch Eye Calibration**
 
 To launch the eye calibration tool using the `LaunchEyeCalibration` method, you can use the following syntax:
 
@@ -123,7 +122,7 @@ if (sxr.LaunchEyeCalibration())
     // Calibration was successful
 }
 ```
-**Controller Visual**
+## **Controller Visual**
 
 To set the visual state of the controller using the `ControllerVisual` method, you can use one of the following syntaxes:
 
@@ -134,7 +133,7 @@ Example:
 // Enable the left controller's laser UI visual
 sxr.ControllerVisual(true, ControlVisualType.LaserLeftUI);
 ```
-**Send Haptic**
+## **Send Haptic**
 
 To send haptic feedback to the user using the `SendHaptic` method, you can use one of the following syntaxes:
 
@@ -145,7 +144,7 @@ Example:
 // Send a haptic pulse to the left hand
 sxr.SendHaptic(0.5f, 1.0f, true, 0);
 ```
-**Get Full Gaze Info**
+## **Get Full Gaze Info**
 
 To get the full gaze information using the `GetFullGazeInfo` method, you can use the following syntax:
 
@@ -156,7 +155,7 @@ Example:
 // Get the full gaze information
 string gazeInfo = sxr.GetFullGazeInfo();
 ```
-**Get Gaze Screen Pos**
+## **Get Gaze Screen Pos**
 
 To get the gaze screen position using the `GetGazeScreenPos` method, you can use the following syntax:
 
@@ -167,7 +166,7 @@ Example:
 // Get the gaze screen position
 Vector2 gazePos = sxr.GetGazeScreenPos();
 ```
-**Set If Null**
+## **Set If Null**
 
 To set a reference to an object if it is null, you can use the `SetIfNull` method with the following syntax:
 
