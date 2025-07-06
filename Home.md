@@ -16,6 +16,8 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 8. [Get Gaze Screen Pos](#get-gaze-screen-pos)
 9. [Input Slider](#Input-Slider)
 10. [Input Dropdown](#Input-Dropdown)
+11. [Parse Input UI](#Parse-Input-UI)
+12. [Display Text](#Display-Text)
 
 ## **Play Sound**
 
@@ -145,7 +147,7 @@ Example:
 string[] cars = {"Volvo", "BMW", "Ford", "Mazda"};
 sxr.InputDropdown(cars, "Select your favorite car brand");
 ```
-## **Parse InputUI**
+## **Parse Input UI**
 
 To use the Parse InputUI using the `ParseInputUI` method, you can use the following syntax:
 
@@ -160,3 +162,15 @@ if (sxr.ParseInputUI(out favoriteNumber)){
 }
 ```
 In this example, the `ParseInputUI` method returns a boolean value indicating whether the user input was submitted.
+## **Display Text**
+
+To use the Display Text using the `DisplayText` method, you can use the following syntax:
+
+* `DisplayText(string text, TextPosition position)`: Displays text in front of the participant
+
+Example:
+```csharp
+// All TextPositions: Top, MiddleTop, MiddleBottom, Bottom, TopLeft
+// MiddleTop is the default position if no position is entered
+DisplayText("Hello World", Bottom)
+```
