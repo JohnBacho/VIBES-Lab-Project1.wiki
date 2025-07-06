@@ -13,6 +13,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 7. [Get Full Gaze Info](#get-full-gaze-info)
 8. [Get Gaze Screen Pos](#get-gaze-screen-pos)
 9. [Input Slider](#Input-Slider)
+10. [Input Dropdown](#Input-Dropdown)
 
 ## **Play Sound**
 
@@ -129,4 +130,16 @@ Example:
 ```csharp
 // Displays Inputslider
 sxr.InputSlider(0, 9, $"Rate this on a scale of 0 to 9 [{Number}]", true);
+```
+## **Input Dropdown**
+
+To use the Input Dropdown using the `InputDropdown` method, you can use the following syntax:
+
+* `InputDropdown(string[] options, string questionText)`: Displays a input Dropdown that the participant can change the value of using a controller or mouse
+
+Example:
+```csharp
+// Displays InputDropdown
+string[] cars = {"Volvo", "BMW", "Ford", "Mazda"};
+sxr.InputDropdown(cars, "Select your favorite car brand");
 ```
