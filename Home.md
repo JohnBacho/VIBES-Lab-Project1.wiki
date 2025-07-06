@@ -4,7 +4,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 
 # **Table of Contents**
 ### SXR Functions
-1. [Play Sound](**play-sound)
+1. [Play Sound](*play-sound)
 2. [Apply Shaders](#apply-shaders)
 3. [Modify Object Physics](#modify-object-physics)
 4. [Check Collision](#check-collision)
@@ -17,6 +17,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 11. [Get Gaze Screen Pos](#get-gaze-screen-pos)
 12. [Set If Null](#set-if-null)
 # 
+
 **Play Sound**
 
 To play a sound using the `PlaySound` method, you can use one of the following syntaxes:
