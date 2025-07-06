@@ -4,6 +4,8 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 
 # **Table of Contents**
 ### SXR Functions
+[SXR](https://github.com/simpleOmnia/sXR), developed by `Justin Kasowski`, serves as the primary backbone of this project. It provides research-driven pre-built functions that significantly expediting our development process.
+
 1. [Play Sound](#play-sound)
 2. [Check Collision](#check-collision)
 3. [Distance Between Objects](#distance-between-objects)
