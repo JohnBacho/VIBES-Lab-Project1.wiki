@@ -21,6 +21,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 13. [Hide All Text](#Hide-All-Text)
 14. [Display Image](#Display-Image)
 15. [Hide Image UI](#Hide-Image-UI)
+16. [Get Trigger](#Get-Trigger)
 
 ## **Play Sound**
 
@@ -216,11 +217,24 @@ sxr.DisplayImage("Image2", sxr_internal.UI_Position.FullScreen1);
 
 To hide a image using the `HideImageUI` method, you can use the following syntax:
 
-* `HideImageUI(UI_Position position)`: This method hides an image created by the [DisplayImage](#Display-Image) method at the specified location within the VR headset. If the method is left blank, the most recent DisplayImage will be hidden.
+* `HideImageUI(UI_Position position)` or `HideImageUI()`: This method hides an image created by the [DisplayImage](#Display-Image) method at the specified location within the VR headset. If the method is left blank, the most recent DisplayImage will be hidden.
 
 Example:
 ```csharp
 sxr.DisplayImage("Image2", sxr_internal.UI_Position.FullScreen1);
 sxr.HideImageUI();
 //hides Image2
+```
+## **Get Trigger**
+
+To detect when the trigger is pulled using the `GetTrigger` method, you can use one of the following syntaxes:
+
+* `GetTrigger(float frequency)`: Call this method with a frequency parameter to set how often the system checks for a triggered state.
+* `GetTrigger()`: Call this method without any parameters to check if the trigger has been pulled at the default frequency. The default frequency is 1 second.
+
+Example:
+```csharp
+if (sxr.GetTrigger()){
+//do something
+}
 ```
