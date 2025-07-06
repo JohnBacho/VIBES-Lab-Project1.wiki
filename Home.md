@@ -143,3 +143,18 @@ Example:
 string[] cars = {"Volvo", "BMW", "Ford", "Mazda"};
 sxr.InputDropdown(cars, "Select your favorite car brand");
 ```
+## **Parse InputUI**
+
+To use the Parse InputUI using the `ParseInputUI` method, you can use the following syntax:
+
+* `ParseInputUI<T>(out T output)`: Returns a bool response from either [Input Slider](#Input-Slider) or [Input Dropdown](#Input-Dropdown)
+
+Example:
+```csharp
+// Displays InputDropdown
+sxr.InputSlider(0, 10, "What is your favorite number? [" + favoriteNumber + "]", true);
+if (sxr.ParseInputUI(out favoriteNumber)){
+    // do something
+}
+```
+In this example, the `ParseInputUI` method returns a boolean value indicating whether the user input was submitted.
