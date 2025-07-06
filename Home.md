@@ -4,7 +4,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 
 # **Table of Contents**
 ### SXR Functions
-1. [Play Sound](#play-sound)
+1. [Play Sound](**play-sound)
 2. [Apply Shaders](#apply-shaders)
 3. [Modify Object Physics](#modify-object-physics)
 4. [Check Collision](#check-collision)
