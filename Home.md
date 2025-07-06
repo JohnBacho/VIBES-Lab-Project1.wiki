@@ -2,8 +2,8 @@
 
 This research project is a joint collaboration between the Psychology, Neuroscience, and Computer Science departments at Baldwin Wallace University. The aim is to explore fear conditioning and fear extinction using realistic 3D environments developed in Unity.
 
-**Table of Contents**
-
+# **Table of Contents**
+### SXR Functions
 1. [Play Sound](#play-sound)
 2. [Apply Shaders](#apply-shaders)
 3. [Modify Object Physics](#modify-object-physics)
@@ -16,7 +16,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 10. [Get Full Gaze Info](#get-full-gaze-info)
 11. [Get Gaze Screen Pos](#get-gaze-screen-pos)
 12. [Set If Null](#set-if-null)
-
+# 
 **Play Sound**
 
 To play a sound using the `PlaySound` method, you can use one of the following syntaxes:
