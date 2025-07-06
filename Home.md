@@ -20,6 +20,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 12. [Display Text](#Display-Text)
 13. [Hide All Text](#Hide-All-Text)
 14. [Display Image](#Display-Image)
+15. [Hide Image UI](#Hide-Image-UI)
 
 ## **Play Sound**
 
@@ -202,7 +203,7 @@ sxr.HideAllText();
 ```
 ## **Display Image**
 
-To display a JPEG image using the `DisplayImage` method, you can use the following syntax:
+To display a image using the `DisplayImage` method, you can use the following syntax:
 
 * `DisplayImage(string imageName, UI_Position position, bool overridePrevious)`: This method displays an image at the specified location in the VR headset. Images should be placed in **GUI_Images** folder. Do not include the file exenstion when entering imageName (eg use `"Image"` not `"Image.jpeg"`).
 
@@ -210,4 +211,16 @@ Example:
 ```csharp
 //All UI positions FullScreen1, FullScreen2, FullScreen3, FullScreen4, FullScreen5, PartialScreenMiddle1, PartialScreenMiddle2, PartialScreenMiddle3, PartialScreenMiddle4, PartialScreenBottomLeft, PartialScreenBottom, PartialScreenBottomRight, PartialScreenTopLeft, PartialScreenTop, PartialScreenTopRight, PartialScreenLeft, PartialScreenRight, VRcamera
 sxr.DisplayImage("Image2", sxr_internal.UI_Position.FullScreen1);
+```
+## **Hide Image UI**
+
+To hide a image using the `HideImageUI` method, you can use the following syntax:
+
+* `HideImageUI(UI_Position position)`: This method hides an image created by the [DisplayImage](#Display-Image) method at the specified location within the VR headset. If the method is left blank, the most recent DisplayImage will be hidden.
+
+Example:
+```csharp
+sxr.DisplayImage("Image2", sxr_internal.UI_Position.FullScreen1);
+sxr.HideImageUI();
+//hides Image2
 ```
