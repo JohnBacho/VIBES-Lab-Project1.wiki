@@ -12,6 +12,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 6. [Send Haptic](#send-haptic)
 7. [Get Full Gaze Info](#get-full-gaze-info)
 8. [Get Gaze Screen Pos](#get-gaze-screen-pos)
+9. [Input Slider](#Input-Slider)
 
 ## **Play Sound**
 
@@ -24,7 +25,7 @@ To play a sound using the `PlaySound` method, you can use one of the following s
 Example:
 ```csharp
 // Play a built-in sound effect
-sxr.PlaySound(ProvidedSounds.Ding);
+sxr.PlaySound(sxr_internal.ProvidedSounds.Ding);
 
 // Play a custom sound file
 sxr.PlaySound("mySound");
@@ -93,7 +94,7 @@ To send haptic feedback to the user using the `SendHaptic` method, you can use o
 
 Example:
 ```csharp
-// Send a haptic pulse to the left hand
+// Send a haptic pulse to the right hand
 sxr.SendHaptic(0.5f, 1.0f, true, 0);
 ```
 ## **Get Full Gaze Info**
@@ -117,4 +118,15 @@ Example:
 ```csharp
 // Get the gaze screen position
 Vector2 gazePos = sxr.GetGazeScreenPos();
+```
+## **Input Slider**
+
+To use the input slider using the `InputSlider` method, you can use the following syntax:
+
+* `InputSlider(int min, int max, string questionText, bool wholeNumbers)`: Displays a input slider that the participant can change the value of using a controller or mouse
+
+Example:
+```csharp
+// Displays Inputslider
+sxr.InputSlider(0, 9, $"Rate this on a scale of 0 to 9 [{Number}]", true);
 ```
