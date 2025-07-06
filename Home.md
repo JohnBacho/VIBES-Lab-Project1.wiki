@@ -1,114 +1,187 @@
-<h1 id="overview">Welcome to the VR-LAB wiki!</h1>
+<h1 id="overview">Welcome to the VIBES-LAB wiki!</h1>
 
 This research project is a joint collaboration between the Psychology, Neuroscience, and Computer Science departments at Baldwin Wallace University. The aim is to explore fear conditioning and fear extinction using realistic 3D environments developed in Unity.
 
-## Table of Contents
-- [Scripts](#1-scripts)
-  - [VRCameraPathMover.cs](#vrcamerapathmovercs)
-  - [Trigger.cs](#triggercs)
-  - [ExperimentScript.cs](#experimentscriptcs)
+**Table of Contents**
 
----
+1. [Play Sound](#play-sound)
+2. [Apply Shaders](#apply-shaders)
+3. [Modify Object Physics](#modify-object-physics)
+4. [Check Collision](#check-collision)
+5. [Distance Between Objects](#distance-between-objects)
+6. [Set Shader Variables](#set-shader-variables)
+7. [Launch Eye Calibration](#launch-eye-calibration)
+8. [Controller Visual](#controller-visual)
+9. [Send Haptic](#send-haptic)
+10. [Get Full Gaze Info](#get-full-gaze-info)
+11. [Get Gaze Screen Pos](#get-gaze-screen-pos)
+12. [Set If Null](#set-if-null)
 
-# 1. Scripts
+**Play Sound**
 
-## **All custom Unity scripts for the VR Lab project are located in the `Asset/scripts` folder.**
+To play a sound using the `PlaySound` method, you can use one of the following syntaxes:
 
-### VRCameraPathMover.cs
-  - **Description:** Controls the movement of the `sXR_prefab` along predefined paths in the VR environment.
-  - **Functionality:** Moves the VR camera smoothly along a specified path, simulating guided movement for the user without the need for the user to control movement.
+* `PlaySound(ProvidedSounds.soundName)`: Play a built-in sound effect (e.g., `.Beep`, `.Buzz`, etc.)
+* `PlaySound("soundName")`: Search for a custom sound file with the specified filename in the `Resources` folder
+* `PlaySound(SoundFile soundFile)`: Load and play a specific sound file
 
-### How It Works
+Example:
+```csharp
+// Play a built-in sound effect
+sxr.PlaySound(ProvidedSounds.Ding);
 
-1. **Attach the `VRCameraPathMover.cs` Script**  
-   Drag the `VRCameraPathMover.cs` script onto the top of the `sXR_prefab`.
+// Play a custom sound file
+sxr.PlaySound("mySound");
 
-   ![Screenshot of script](https://github.com/user-attachments/assets/3ead36c7-eaeb-40d6-806c-dc6435f7f968)
+// Load and play a specific sound file
+SoundFile soundFile = Resources.Load<SoundFile>("soundName");
+sxr.PlaySound(soundFile);
+```
+**Apply Shaders**
 
-2. **Create Empty 3D Objects for Waypoints**  
-   In your game world, create empty 3D objects and position them where you want the camera to be. Make sure these objects are placed at floor level to accommodate the collider on the `sXR_prefab`.
+To apply shaders using the `ApplyShaders` method, you can use one of the following syntaxes:
 
-3. **Add Waypoints**  
-   Click the **plus icon** under the **Waypoints** section to add waypoints.
+* `ApplyShaders(List<string> shaderNames)`: Apply a list of full-screen shaders by name
+* `ApplyShaders(List<int> shaderIndexes)`: Activate a list of shader indexes
 
-4. **Assign Empty 3D Objects to Waypoints**  
-   Drag the empty 3D objects you created into the waypoint slots. This will make the camera move toward each object in the order you place them.
+Example:
+```csharp
+// Apply a list of full-screen shaders by name
+List<string> shaderNames = new List<string> { "shader1", "shader2", "shader3" };
+sxr.ApplyShaders(shaderNames);
 
-5. **Adjust Movement Speed**  
-   Set the **movement speed** to your desired value to control how fast the camera moves between waypoints.
+// Activate a list of shader indexes
+List<int> shaderIndexes = new List<int> { 0, 1, 2 };
+sxr.ApplyShaders(shaderIndexes);
+```
+**Modify Object Physics**
 
-6. **Adjust Rotation Speed**  
-   Set the **rotation speed** to your preference. A higher rotation speed helps smooth out any jitter when the camera transitions between waypoints.
+To modify the physics of an object using the `ModifyObjectsPhysics` method, you can use the following syntax:
 
-7. **Set Initial Wait Time**  
-   You can set an initial **wait time** at the start (note: this time is in seconds).
+* `ModifyObjectsPhysics(GameObject obj, float bounciness, float staticFriction, float dynamicFriction)`: Set the physics properties for a specific object
 
-8. **Add Wait Times Between Waypoints**  
-   You can also add **wait times** between waypoints. Click the **plus icon** at the waypoint where you want the camera to pause and enter the desired wait time (also in seconds).
+Example:
+```csharp
+// Modify the physics of a cube
+GameObject cube = GameObject.Find("Cube");
+sxr.ModifyObjectsPhysics(cube, 0.5f, 0.1f, 0.2f);
+```
+**Check Collision**
 
-By following these steps, you can easily create smooth, guided camera paths for the `sXR_prefab` to follow in your Unity VR environment.
+To check if two objects are colliding using the `CheckCollision` method, you can use one of the following syntaxes:
 
-**[Back to Table of Contents](#table-of-contents)**
+* `CheckCollision(GameObject obj1, GameObject obj2)`: Check for collision between two specific objects
+* `CheckCollision(string obj1, string obj2)`: Check for collision between two objects with specified names
 
----
+Example:
+```csharp
+// Check for collision between a cube and a sphere
+GameObject cube = GameObject.Find("Cube");
+GameObject sphere = GameObject.Find("Sphere");
+bool isColliding = sxr.CheckCollision(cube, sphere);
+```
+**Distance Between Objects**
 
-### Trigger.cs
-  - **Description:** Manages triggers in the environment that interact with the user, such as activating fear stimuli.
-  - **Functionality:** Detects collisions and triggers specific actions (e.g., sound, visual effects) when the user enters the trigger zone.
+To get the distance between two objects using the `DistanceBetween` method, you can use the following syntax:
 
-### How It Works
+* `DistanceBetween(GameObject obj1, GameObject obj2)`: Calculate the distance between two specific objects
 
-#### 1. Setting Up the Trigger Object
+Example:
+```csharp
+// Get the distance between a cube and a sphere
+GameObject cube = GameObject.Find("Cube");
+GameObject sphere = GameObject.Find("Sphere");
+float distance = sxr.DistanceBetween(cube, sphere);
+```
+**Set Shader Variables**
 
-1. **Create a New Empty 3D Object**  
-   In your game world, create a new empty 3D object and position it where you want the player to interact with it. Adjust the size to ensure the player will pass through it.
+To set shader variables using the `SetShaderVariables` method, you can use one of the following syntaxes:
 
-   ![Trigger Object Setup](https://github.com/user-attachments/assets/afb2a590-9c43-4d9e-b2e4-d8aadb6d3a2e)
+* `SetShaderVariables(string shaderName, string variableName, T value)`: Set a specific shader variable
+* `SetShaderVariables(string shaderName, int variableID, T value)`: Set a specific shader variable by ID
 
-2. **Add a Box Collider Component**  
-   Select the 3D object, click **Add Component**, and add a **Box Collider**. Make sure to check the box next to **Is Trigger** to allow it to function as a trigger.
+Example:
+```csharp
+// Set a shader variable for a specific shader
+sxr.SetShaderVariables("shader1", "variableName", 0.5f);
 
-3. **Attach the `trigger.cs` Script**  
-   Drag the `trigger.cs` script onto the empty 3D object you created. This script will handle the logic for triggering events when the player enters or exits the area.
+// Set a shader variable by ID for a specific shader
+sxr.SetShaderVariables("shader2", 0, true);
+```
+**Launch Eye Calibration**
 
-#### 2. Configuring Trigger Events
+To launch the eye calibration tool using the `LaunchEyeCalibration` method, you can use the following syntax:
 
-4. **Set Up Initial Trigger Events**  
-   In the **Trigger** component, click the **plus icon** under **Initial Trigger Events**. Drag the action you want to trigger into the field and select the specific action you want to perform. This event will trigger when the player enters the 3D object.
+* `LaunchEyeCalibration()`: Launch the eye calibration tool
 
-   - **On Trigger Exit:** The same process applies to **On Trigger Exit**, but this will trigger when the player exits the 3D object.
+Example:
+```csharp
+// Launch the eye calibration tool
+if (sxr.LaunchEyeCalibration())
+{
+    // Calibration was successful
+}
+```
+**Controller Visual**
 
-#### 3. Adding Audio and Synchronizing Events
+To set the visual state of the controller using the `ControllerVisual` method, you can use one of the following syntaxes:
 
-5. **Add Audio to the Trigger**  
-   Optionally, create another empty 3D object in your scene and drag an **Audio Clip** onto it. In the **Trigger** component, under **Audio Settings**, drag the new 3D object into the **Audio Source** field. This will auto-fill the trigger sound.
+* `ControllerVisual(bool active, ControlVisualType visualization)`: Set the visual state for a specific controller type
 
-   If you want the audio to play before the action happens, set the **Initial Audio Duration** to your desired length (in seconds).
+Example:
+```csharp
+// Enable the left controller's laser UI visual
+sxr.ControllerVisual(true, ControlVisualType.LaserLeftUI);
+```
+**Send Haptic**
 
-6. **Set Up Delayed Actions**  
-   Under **Delayed Action**, you can configure actions that will occur after the initial audio duration. Click the **plus icon**, drag the action you want to happen after the delay, and select what you want to do with it.
+To send haptic feedback to the user using the `SendHaptic` method, you can use one of the following syntaxes:
 
-7. **Syncing Actions with Delays**  
-   If needed, you can set a delay between actions to synchronize them (e.g., syncing an animation with the sound).
+* `SendHaptic(float amp, float dur, bool rightHand, uint chan)`: Send a haptic pulse
 
-#### 4. Object Destruction
+Example:
+```csharp
+// Send a haptic pulse to the left hand
+sxr.SendHaptic(0.5f, 1.0f, true, 0);
+```
+**Get Full Gaze Info**
 
-8. **Destroy an Object After a Delay**  
-   If you want to destroy an object after a certain amount of time, drag the object you want to destroy into the **Object to Destroy** field. Then set the **Destroy After Time** field (in seconds) to determine when the object should be destroyed.
+To get the full gaze information using the `GetFullGazeInfo` method, you can use the following syntax:
 
----
+* `GetFullGazeInfo()`: Get the full gaze information
 
-By following these steps, you can easily set up trigger events, audio, and actions in Unity, adding interactive and immersive elements to your VR environment.
+Example:
+```csharp
+// Get the full gaze information
+string gazeInfo = sxr.GetFullGazeInfo();
+```
+**Get Gaze Screen Pos**
 
-**[Back to Table of Contents](#table-of-contents)**
+To get the gaze screen position using the `GetGazeScreenPos` method, you can use the following syntax:
 
----
+* `GetGazeScreenPos()`: Get the gaze screen position
 
-### ExperimentScript.cs
-  - **Description:** Orchestrates the sequence of events during the fear conditioning experiment.
-  - **Functionality:** Controls the flow of the experiment, tracking responses, and managing experiment phases.
-  - **Link:** [ExperimentScript.cs](https://github.com/simpleOmnia/sXR?tab=readme-ov-file#variable-management)
+Example:
+```csharp
+// Get the gaze screen position
+Vector2 gazePos = sxr.GetGazeScreenPos();
+```
+**Set If Null**
 
----
+To set a reference to an object if it is null, you can use the `SetIfNull` method with the following syntax:
 
-**[Back to Table of Contents](#table-of-contents)**
+* `SetIfNull(ref GameObject gameObj, string objectName)`: Set a reference to a specific object if it is null
+
+Example:
+```csharp
+// Set a reference to a cube if it does not exist
+GameObject cube;
+if (sxr.SetIfNull(ref cube, "Cube"))
+{
+    // Cube exists and can be used
+}
+else
+{
+    // Cube does not exist
+}
+```
