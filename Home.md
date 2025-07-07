@@ -23,6 +23,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 15. [Hide Image UI](#Hide-Image-UI)
 16. [Get Trigger](#Get-Trigger)
 17. [Stage](#Stage)
+18. [Timer](#Timer)
 
 ## **Play Sound**
 
