@@ -22,6 +22,7 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 14. [Display Image](#Display-Image)
 15. [Hide Image UI](#Hide-Image-UI)
 16. [Get Trigger](#Get-Trigger)
+17. [Stage](#Stage)
 
 ## **Play Sound**
 
@@ -238,3 +239,61 @@ if (sxr.GetTrigger()){
 //do something
 }
 ```
+## **Stage**
+
+The `Stage` function is a custom implementation that provides a clear and concise description 
+of the current state of the 3D environment. This function is written to all data files, 
+including eyetracker.csv and cameratracker.csv.
+
+* `SetStage(string stage)`: Call this method with a string as a parameter (examples `Intertrial`, `CS+`, or 
+`CS-`) to set the current stage of the experiment.
+* `GetStage()`: Call this method without any parameters to retrieve the current stage of the 
+experiment as a string.
+
+Example:
+```csharp
+// Set the current stage to Intertrial
+sxr.SetStage("Intertrial");
+
+// Get the current stage and print it
+string currentStage = sxr.GetStage();
+Debug.Log(currentStage); // Output: "Intertrial"
+```
+## **Timer**
+
+The `StartTimer` function allows you to set a timer with a specified duration. You can use this 
+timer to control the flow of your experiment or task.
+
+* `StartTimer(string timerName, float duration)`: Call this method with two parameters: a 
+string representing the name of the timer (e.g., "Timer1", "Intertrial_Timer"), and a float 
+value specifying the desired duration of the timer. For example:
+```csharp
+sxr.StartTimer("Timer1", 10.0f);
+```
+This will start a timer named "Timer1" that lasts for 10 seconds.
+
+* `StartTimer(float duration)`: Call this method with a single float parameter representing the 
+desired duration of the timer. This is equivalent to calling the previous method without a 
+string parameter:
+```csharp
+sxr.StartTimer(20.0f);
+```
+This will start a timer that lasts for 20 seconds.
+
+* `CheckTimer(string timerName)`: Call this method with a single string parameter representing 
+the name of the timer you want to check. If the timer has completed, this method returns 
+`true`; otherwise, it returns `false`. For example:
+```csharp
+if (sxr.CheckTimer("Timer1")) {
+    Debug.Log("Timer 1 has completed!");
+}
+```
+Note that the `CheckTimer` method allows you to check the status of any previously started 
+* `CheckTimer()`: Call this method with no parameters and it will check the default timer. If the timer has completed, this method returns 
+`true`; otherwise, it returns `false`. For example:
+```csharp
+if (sxr.CheckTimer()) {
+    Debug.Log("Timer has completed!");
+}
+```
+timer.
