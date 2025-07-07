@@ -269,16 +269,16 @@ string representing the name of the timer (e.g., "Timer1", "Intertrial_Timer"), 
 value specifying the desired duration of the timer. For example:
 ```csharp
 sxr.StartTimer("Timer1", 10.0f);
+//This will start a timer named "Timer1" that lasts for 10 seconds.
 ```
-This will start a timer named "Timer1" that lasts for 10 seconds.
 
 * `StartTimer(float duration)`: Call this method with a single float parameter representing the 
 desired duration of the timer. This is equivalent to calling the previous method without a 
 string parameter:
 ```csharp
 sxr.StartTimer(20.0f);
+//This will start a timer that lasts for 20 seconds.
 ```
-This will start a timer that lasts for 20 seconds.
 
 * `CheckTimer(string timerName)`: Call this method with a single string parameter representing 
 the name of the timer you want to check. If the timer has completed, this method returns 
@@ -287,8 +287,8 @@ the name of the timer you want to check. If the timer has completed, this method
 if (sxr.CheckTimer("Timer1")) {
     Debug.Log("Timer 1 has completed!");
 }
+//Note that the `CheckTimer` method allows you to check the status of any previously started timer.
 ```
-Note that the `CheckTimer` method allows you to check the status of any previously started 
 * `CheckTimer()`: Call this method with no parameters and it will check the default timer. If the timer has completed, this method returns 
 `true`; otherwise, it returns `false`. For example:
 ```csharp
@@ -296,4 +296,22 @@ if (sxr.CheckTimer()) {
     Debug.Log("Timer has completed!");
 }
 ```
-timer.
+* `TimePassed(string timerName)`: Call this method with a single string parameter representing 
+the name of the timer you want to check. This method returns a float value indicating the 
+amount of time that has passed since the `StartTimer(string timerName, float duration)` was started.
+```csharp
+if (sxr.TimePassed("Timer1") > 2f) {
+    Debug.Log("Timer1 has elapsed 2 seconds");
+}
+```
+* `TimePassed()`: Call this method with no parameter to check the default timer. This method 
+returns a float value indicating the amount of time that has passed since the `StartTimer` was 
+started.
+```csharp
+if (sxr.TimePassed() > 3f) {
+    Debug.Log("Timer1 has elapsed 3 seconds");
+}
+```
+Note that by calling `TimePassed` without an argument, you are checking the default timer. If 
+you want to check a specific timer named "Timer1", for example, you need to call it with that 
+name as an argument.
