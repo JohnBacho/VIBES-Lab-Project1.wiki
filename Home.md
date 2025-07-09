@@ -2,8 +2,8 @@
 
 This research project is a joint collaboration between the Psychology, Neuroscience, and Computer Science departments at Baldwin Wallace University. The aim is to explore fear conditioning and fear extinction using realistic 3D environments developed in Unity.
 
-# **Table of Contents**
-### SXR Functions
+# **📚 Table of Contents**
+### 🔌 SXR Functions
 [SXR](https://github.com/simpleOmnia/sXR), developed by `Justin Kasowski`, serves as the primary backbone of this project. It provides research-driven pre-built functions that significantly expediting our development process.
 
 1. [Play Sound](#play-sound)
@@ -24,6 +24,9 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 16. [Get Trigger](#Get-Trigger)
 17. [Stage](#Stage)
 18. [Timer](#Timer)
+
+### 🧩 Custom Scripts
+[VRPlayerReposition](#VRPlayerReposition)
 
 ## **Play Sound**
 
@@ -316,3 +319,31 @@ if (sxr.TimePassed() > 3f) {
 Note that by calling `TimePassed` without an argument, you are checking the default timer. If 
 you want to check a specific timer named "Timer1", for example, you need to call it with that 
 name as an argument.
+
+# 🧩 Custom Scripts
+
+## VRPlayerReposition
+
+The `VRPlayerReposition` script ensures the VR player starts at a consistent, intentional location within the virtual environment. In SteamVR setups, users can begin anywhere within their tracked play space, which may misalign the camera from the desired starting point. This script corrects that by offsetting the position of the `xrRig` based on a predefined reference object.
+
+### ⚙️ How It Works
+
+When the scene starts, the script waits 1.5 seconds to ensure all objects are fully initialized. It then repositions the `xrRig` so the VR camera is aligned directly above the `cameraSpawnPoint`.
+
+> 🔍 Note: Only the **X** and **Z** axes are adjusted. The **Y** position (height) remains unchanged to preserve the player's natural standing height.
+
+### 🛠️ Setup
+
+1. Select the **`XR Origin (XR Rig)`** object in the **Hierarchy**.
+2. In the **Inspector** scroll down and click **Add Component**.
+3. Search for **VR Player Reposition** and add the script.
+
+### 🔧 Parameters
+
+The script takes in the following public fields:
+
+* **`xrRig`**: The XR Rig GameObject that represents the player rig.
+* **`xrCamera`**: The Main Camera used for VR rendering (typically inside the XR Rig).
+* **`cameraSpawnPoint`**: An empty GameObject placed at the desired starting location for the VR camera.
+
+By aligning the player's camera with the `cameraSpawnPoint`, this script helps ensure smooth and consistent player positioning across sessions and devices.
