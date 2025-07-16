@@ -183,18 +183,6 @@ Example:
 // By default, MiddleTop is used if no position is specified
 sxr.DisplayText("Hello World", Bottom)
 ```
-## **Display Text**
-
-To display text using the `DisplayText` method, you can use the following syntax:
-
-* `DisplayText(string text, TextPosition position)`: This method displays the specified text in front of the participant.
-
-Example:
-```csharp
-// All TextPositions: Top, MiddleTop, MiddleBottom, Bottom, TopLeft
-// By default, MiddleTop is used if no position is specified
-sxr.DisplayText("Hello World", Bottom);
-```
 ## **Hide All Text**
 
 To hide text using the `HideAllText` method, you can use the following syntax:
