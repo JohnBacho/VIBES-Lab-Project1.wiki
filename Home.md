@@ -23,7 +23,8 @@ This research project is a joint collaboration between the Psychology, Neuroscie
 15. [Hide Image UI](#Hide-Image-UI)
 16. [Get Trigger](#Get-Trigger)
 17. [Stage](#Stage)
-18. [Timer](#Timer)
+18. [Context](#Context)
+19. [Timer](#Timer)
 
 ### 🧩 Custom Scripts
 [VRPlayerReposition](#VRPlayerReposition)
@@ -251,6 +252,28 @@ sxr.SetStage("Intertrial");
 string currentStage = sxr.GetStage();
 Debug.Log(currentStage); // Output: "Intertrial"
 ```
+
+## **Context**
+
+The `Context` function is a custom implementation that provides a clear and concise description 
+of the current Context the user is in, in the 3D environment. This function is written to all data files, 
+including eyetracker.csv and cameratracker.csv.
+
+* `SetContext(string currentContext)`: Call this method with a string as a parameter (examples `A` or `B`) 
+to set the current context of the experiment.
+* `GetContext()`: Call this method without any parameters to retrieve the current context of the 
+experiment as a string.
+
+Example:
+```csharp
+// Set the current context to to the value of ActiveContext
+sxr.SetContext(ActiveContext.ToString());
+
+// Get the current stage and print it
+string currentContext = sxr.GetContext();
+Debug.Log(currentContext); // Output: "A"
+```
+
 ## **Timer**
 
 The `StartTimer` function allows you to set a timer with a specified duration. You can use this 
