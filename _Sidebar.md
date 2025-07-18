@@ -1,4 +1,4 @@
 ## Sidebar
 
 - [Overview](#overview)
-- [Table of Contents](#📚-Table-Of-Contents)
+- [Table of Contents](#-table-of-contents)
