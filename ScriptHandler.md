@@ -1,5 +1,10 @@
-### ScriptHandler Functions
-ScriptHandler acts as a interface for the consolidation of multiple scripts into just one script.
+# **📚 Table of Contents**
+
+## ScriptHandler Overview
+
+`ScriptHandler.cs` serves as a unified interface that streamlines interactions by consolidating multiple component scripts (e.g., doors, elevators, and lights) into a single control point.
+
+### Available Functions
 1. [AssignLightingAndDoorControllerForStimulusLocation](#assignlightinganddoorcontrollerforstimuluslocation)
 2. [ShutDoor](#ShutDoor)
 3. [OpenDoor](#OpenDoor)
