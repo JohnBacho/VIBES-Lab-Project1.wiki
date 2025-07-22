@@ -1,21 +1,32 @@
 # **📚 Table of Contents**
 
-## ScriptHandler Overview
+## 🧩 ScriptHandler Overview
 
-`ScriptHandler.cs` serves as a unified interface that streamlines interactions by consolidating multiple component scripts (e.g., doors, elevators, and lights) into a single control point.
+`ScriptHandler.cs` acts as a central interface that simplifies interaction with multiple environment control systems—including doors, elevators, and lighting. It consolidates these functionalities into a single script, enabling easier management of environment behavior based on context and stimulus location.
 
-### Available Functions
-1. [AssignLightingAndDoorControllerForStimulusLocation](#assignlightinganddoorcontrollerforstimuluslocation)
-2. [ShutDoor](#ShutDoor)
-3. [OpenDoor](#OpenDoor)
-4. [ShutElevator](#ShutElevator)
-5. [OpenElevator](#OpenElevator)
-6. [SetStop](#SetStop)
-7. [StartLightPattern](#StartLightPattern)
-8.[ChangeLightColor](#ChangeLightColor)
-9. [RestAllLights](#RestAllLights)
-10. [TriggerEntryOpen](#TriggerEntryOpen)
-11. [TriggerEntryClose](#TriggerEntryClose)
+---
+
+## ✅ Available Functions
+
+### 🚪 Door Controls
+1. [ShutDoor](#shutdoor)  
+2. [OpenDoor](#opendoor)
+
+### 🛗 Elevator Controls
+3. [ShutElevator](#shutelevator)  
+4. [OpenElevator](#openelevator)
+
+### 💡 Lighting Controls
+5. [SetStop](#setstop)  
+6. [StartLightPattern](#startlightpattern)  
+7. [ChangeLightColor](#changelightcolor)  
+8. [RestAllLights](#restalllights)
+
+### 🧠 Context-Based Behavior
+9. [AssignLightingAndDoorControllerForStimulusLocation](#assignlightinganddoorcontrollerforstimuluslocation)  
+10. [TriggerEntryOpen](#triggerentryopen)  
+11. [TriggerEntryClose](#triggerentryclose)
+
 
 # 🧪 ScriptHandler
 
