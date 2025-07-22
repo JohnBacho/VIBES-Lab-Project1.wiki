@@ -15,11 +15,12 @@ This system simulates controlled environments that expose participants to fear-i
 ## 🔧 Key Systems Documented
 
 ### 💡 Stimulus Control & Environment Scripts
-- [ScriptHandler](./🧩-ScriptHandler-System) – Central interface to control lighting, door, and elevator logic
+- [ScriptHandler](./🧩-ScriptHandler-wiki) – Central interface to control lighting, door, and elevator logic
 - [Lighting System](./LightingSystem) – Patterned light feedback and contextual effects
+- [📝 Custom Scripts wiki](./📝-Custom-Scripts-wiki) - custom VR scripts
 
 ### 🧪 VR Research Tools
-- [SimpleOmnia Setup](./SimpleOmniaIntegration)
+- [SimpleOmnia Setup](./🔌-SXR-Integration-wiki)
 - [Fear Conditioning Flow](./FearConditioningLogic)
 
 ---
@@ -43,15 +44,3 @@ This project is made possible by researchers, developers, and scientists across 
 See full credits in the [README](https://github.com/JohnBacho/VIBES-LAB/blob/main/README.md#contributors).
 
 ---
-
-## 📂 Wiki Quick Links
-
-```md
-- [ScriptHandler](./ScriptHandler)
-- [Lighting System](./LightingSystem)
-- [Environment Controllers](./EnvironmentControllers)
-- [Eye Tracking](./EyeTracking)
-- [SimpleOmnia Integration](./SimpleOmniaIntegration)
-- [Fear Conditioning Logic](./FearConditioningLogic)
-- [Setup Guide](./SetupGuide)
-- [Troubleshooting](./Troubleshooting)
