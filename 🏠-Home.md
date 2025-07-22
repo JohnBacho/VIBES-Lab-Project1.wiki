@@ -15,7 +15,7 @@ This system simulates controlled environments that expose participants to fear-i
 ## 🔧 Key Systems Documented
 
 ### 💡 Stimulus Control & Environment Scripts
-- [ScriptHandler](./ScriptHandler) – Central interface to control lighting, door, and elevator logic
+- [ScriptHandler](./🧩_ScriptHandler_System) – Central interface to control lighting, door, and elevator logic
 - [Lighting System](./LightingSystem) – Patterned light feedback and contextual effects
 
 ### 🧪 VR Research Tools
