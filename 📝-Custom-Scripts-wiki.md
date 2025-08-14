@@ -57,4 +57,40 @@ The script takes in the following public fields:
 * **`calibrationTimeout`**: This determines how long you want the script to wait for `SRanipal_Eye_Framework.Status` to become `WORKING`(default is set to 5s).
 * **`enableRetry`**: Click the check mark to true if you want the script to retry and get `SRanipal_Eye_Framework.Status` to become `WORKING` after the `calibrationTimeout`.
 
-By calibrating the VR headset and the eye tracker, the script ensures a comfortable experience for the participant and accurate data collection for the researcher.  
+By calibrating the VR headset and the eye tracker, the script ensures a comfortable experience for the participant and accurate data collection for the researcher.
+
+## ⛔ AbortRun
+
+The `AbortRun` script allows participants to safely end a VR experiment by holding down a controller trigger, mouse button, or keyboard input for a set duration. This provides a controlled way to stop the experiment without needing to remove the headset or force-close the application.
+
+The script also gives an on-screen warning before quitting, ensuring participants are aware that holding the button will end the session.
+
+### ⚙️ How It Works
+
+When the scene is running, the script constantly checks for input from:
+
+* **Controller trigger** (via `sxr.CheckController`)
+* **Keyboard** (`Fire1` input axis)
+* **Mouse** (left click)
+
+If any of these inputs are held for **2.5 seconds**, a warning image appears to alert the participant.
+If the input is held for **5 seconds**, the experiment will immediately end via `Application.Quit()`.
+
+If the user releases the input before reaching 5 seconds, the timer resets and the warning image disappears.
+
+### 🛠️ Setup
+
+1. Create an empty GameObject in the **Hierarchy**.
+2. In the **Inspector**, click **Add Component**.
+3. Search for **`AbortRun.cs`** and attach the script.
+4. Make sure your project has the **sxr** input system and UI images set up for `"WarningMessage"`.
+
+### 🔧 Parameters
+
+This script does not have public adjustable fields by default, but you can modify the following values in the code if needed:
+
+* **`holdDuration >= 5.0f`** → How long to hold before quitting (default: **5 seconds**).
+* **`holdDuration >= 2.5f`** → When to show the warning image (default: **2.5 seconds**).
+
+By providing both a visual warning and a time buffer before quitting, `AbortRun` prevents accidental experiment termination while ensuring that participants and researchers have a quick escape method if needed.
+
