@@ -4,6 +4,7 @@
 * [👤VRPlayerReposition](#-vrplayerreposition)
 * [👁️EyeCalibration](#%EF%B8%8F-eyecalibration)
 * [⛔ AbortRun](#-abortrun)
+* [👀 GazePlotter](#-GazePlotter)
 
 
 ## Available Custom Scripts
@@ -95,3 +96,26 @@ This script does not have public adjustable fields by default, but you can modif
 
 By providing both a visual warning and a time buffer before quitting, `AbortRun` prevents accidental experiment termination while ensuring that participants and researchers have a quick escape method if needed.
 
+## 👀 GazePlotter
+
+The `GazePlotter` script allows researchers to **visualize participant gaze data** directly in the 3D environment.
+
+### ⚙️ How It Works
+
+* The script reads a **CSV file** exported from either **Tobii** or another compatible eye tracker.
+* While the scene is running, it spawns **purple spheres** (or a custom prefab you provide) at the gaze points where the participant looked.
+
+> 🔍 **Note**: It is recommended to **disable the `MainDriver` GameObject** when using `GazePlotter` to avoid conflicts.
+
+### 🛠️ Setup
+
+1. In the **Hierarchy**, create an empty `GameObject`.
+2. With the new object selected, open the **Inspector** panel.
+3. Click **Add Component** → search for `GazePlotter.cs` → attach it.
+
+### 🔧 Parameters
+
+The script exposes the following public fields:
+
+* **`csvFilePath`** – The full path to the CSV file containing gaze data.
+* **`pointPrefab`** – The prefab to use for gaze points (e.g., a sphere, cube, or custom object).
